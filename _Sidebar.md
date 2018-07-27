@@ -8,7 +8,7 @@
 
 * Design Patterns
   * [Game Loop][gl]
-  * [State Pattern][dp]
+  * [State][dp]
 * [Event Handling][eh]
 * [Project Structure][ps]
 
