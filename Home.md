@@ -1,1 +1,1 @@
-Welcome to the fortitan wiki!
+Welcome to the iogine wiki! This wiki is still being built, so some things may be missing or incomplete.
