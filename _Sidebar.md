@@ -2,4 +2,4 @@
 
 * [Home][ho]
 
-[ho]: https://github.com/amethyst/amethyst/wiki
+[ho]: https://github.com/zbeyens/fortitan/wiki
