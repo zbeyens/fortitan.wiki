@@ -10,3 +10,20 @@ The most basic iogine project should look like this:
         -   Client: interface between the server and the game itself
     -   **server**
         -   **entity**: in-game entities
+
+## TODO
+- ui
+- level
+- state 
+
+## Others (not for this game)
+- difficulty
+
+## Rules
+Folders: 
+- folder names in camelCase (e.g. "entity", not "Entity")
+- folder names in singular (e.g. "entity", not "entities")
+
+Files:
+- one file per class, module
+- file names in PascalCase (e.g. "Player.js")
