@@ -11,12 +11,12 @@ The most basic iogine project should look like this:
     -   **server**
         -   **entity**: in-game entities
 
-## TODO
+### TODO
 - ui
 - level
 - state 
 
-## Others (not for this game)
+### Others (not for this game)
 - difficulty
 
 ## Rules
