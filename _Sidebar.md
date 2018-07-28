@@ -1,8 +1,10 @@
 **Basics**
 
 * [Home][ho]
+* [Definitions][def]
 
 [ho]: https://github.com/zbeyens/fortitan/wiki
+[def]: https://github.com/zbeyens/fortitan/wiki/Definitions
 
 **Design**
 
