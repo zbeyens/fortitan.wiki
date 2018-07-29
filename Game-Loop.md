@@ -30,8 +30,8 @@ In Phaser, the game loop is handled automatically via **game states**.
 ### preload
 
  1. `preload` - Load assets.
- 2. `loadUpdate` - This is a special-case function that is only called while assets are preloading (as the standard update function is not). You could use it to do something like update a progress bar.
- 3. `loadRender` - Not needed.
+ 2. `loadUpdate`* - This is a special-case function that is only called while assets are preloading (as the standard update function is not). You could use it to do something like update a progress bar.
+ 3. `loadRender`* - Not needed.
 
 ### loaded
 
