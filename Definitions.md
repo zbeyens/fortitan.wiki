@@ -1,4 +1,5 @@
 
+
 ## This Game
 
 ## Engine
@@ -6,26 +7,30 @@
 ### [Phaser CE](https://photonstorm.github.io/phaser-ce/)
 [Phaser CE](https://github.com/photonstorm/phaser-ce) is the **Community Edition** of [Phaser](https://github.com/photonstorm/phaser). We use it over Phaser 3 till the full release of this latter.
 
+### [Phaser.Animation](https://photonstorm.github.io/phaser-ce/Phaser.Animation.html)
+An Animation instance contains a single animation and the controls to play it. It is created by the AnimationManager, consists of Animation.Frame objects and belongs to a single Game Object such as a Sprite.
+
+### [Phaser.AnimationManager](https://photonstorm.github.io/phaser-ce/Phaser.AnimationManager.html) (animations)
+The Animation Manager is used to add, play and update Phaser Animations. Any Game Object such as Phaser.Sprite that supports animation contains a single AnimationManager instance.
+
+### [Phaser.BitmapData](https://photonstorm.github.io/phaser-ce/Phaser.BitmapData.html)
+A BitmapData object contains a Canvas element to which you can draw anything you like via normal Canvas context operations. A single BitmapData can be used as a texture.
+
+Important note: Every BitmapData creates its own Canvas element. Because BitmapData's are now Game Objects themselves, and don't live on the display list, they are NOT automatically cleared when you change State. Therefore you _must_ call BitmapData.destroy in your State's shutdown method if you wish to free-up the resources the BitmapData used, it will not happen for you.
+
 ### [Phaser.Cache](https://photonstorm.github.io/phaser-ce/Phaser.Cache.html) (cache)
-
-Phaser has one single cache in which it stores all assets.
-
-The cache is split up into sections, such as images, sounds, video, json, etc. All assets are stored using a unique string-based key as their identifier. Assets stored in different areas of the cache can have the same key, for example 'playerWalking' could be used as the key for both a sprite sheet and an audio file, because they are unique data types.
-
-The cache is automatically populated by the Phaser.Loader. When you use the loader to pull in external assets such as images they are automatically placed into their respective cache. Most common Game Objects, such as Sprites and Videos automatically query the cache to extract the assets they need on instantiation.
-
-You can access the cache from within a State via  `this.cache`. From here you can call any public method it has, including adding new entries to it, deleting them or querying them.
-
-Understand that almost without exception when you get an item from the cache it will return a reference to the item stored in the cache, not a copy of it. Therefore if you retrieve an item and then modify it, the original object in the cache will also be updated, even if you don't put it back into the cache again.
-
-By default when you change State the cache is  _not_  cleared, although there is an option to clear it should your game require it. In a typical game set-up the cache is populated once after the main game has loaded and then used as an asset store.
+The Cache is where all loaded assets are stored and retrieved from.
 
 ### [Phaser.Camera](https://photonstorm.github.io/phaser-ce/Phaser.Camera.html) (camera)
 The Camera is your view into the Game World. It has a position and size and renders only those objects within its field of view. The game automatically creates a single Stage sized camera on boot. Move the camera around the world with Phaser.Camera.x/y.
 
 Camera renders the portion of the _World_ currently visible, it doesn't render the Stage (all Stage contents are always rendered)
 
+### [Phaser.Debug](https://photonstorm.github.io/phaser-ce/Phaser.Utils.Debug.html) (debug)
+A collection of methods for displaying debug information about game objects.
 
+### [Phaser.Frame](https://photonstorm.github.io/phaser-ce/Phaser.Frame.html)
+A single Frame of an Animation. Stored inside of a FrameData object (= a collection of Frame objects).
 
 ### [Phaser.Game](https://photonstorm.github.io/phaser-ce/Phaser.Game.html) (game)
 Manages booting, creating subsystems and running the logic and render loop.
@@ -34,23 +39,39 @@ The Phaser.Game object is the main controller for the entire Phaser game. It is 
 
 Anywhere you can access the `game` property, you can access all of these core systems. For example a Sprite has a `game` property, allowing you to talk to the various parts of Phaser directly, without having to look after your own references.
 
+### [Phaser.GameObjectFactory](https://photonstorm.github.io/phaser-ce/Phaser.GameObjectFactory.html) (add)
+A helper class that can create any of the Phaser Game Objects and adds them to the Game World.
+
+### [Phaser.GameObjectCreator](https://photonstorm.github.io/phaser-ce/Phaser.GameObjectCreator.html) (make)
+The GameObjectCreator is a quick way to create common game objects _without_ adding them to the game world.
+
+### [Phaser.Graphics](https://photonstorm.github.io/phaser-ce/Phaser.Graphics.html)
+Allows you to draw primitive shapes (lines, rects, circles), setting color, stroke and fills. Under WebGL the graphics data is decomposed into polygons. It is an expensive process, especially with complex shapes. If your Graphics object doesn't change much (or at all) once you've drawn your shape to it, then you will help performance by calling `Graphics.generateTexture`. If your Graphics object updates frequently then you should avoid doing this, as it will constantly generate new textures, which will consume memory.
+
+### [Phaser.Group](https://photonstorm.github.io/phaser-ce/Phaser.Group.html) (add.group)
+Groups can contain multiple Game Objects and have the ability to search, sort, call, update and filter them.
+
+Groups form the logical tree structure of the display/scene graph where local transformations are applied to children. For instance, all children are also moved/rotated/scaled when the group is moved/rotated/scaled.
+
+### [Phaser.Input](https://photonstorm.github.io/phaser-ce/Phaser.Input.html) (input)
+Input Manager for all types of Input across Phaser, including mouse, keyboard, touch and MSPointer. The Input manager is updated automatically by the core game loop.
+
 ### [Phaser.Loader](https://photonstorm.github.io/phaser-ce/Phaser.Loader.html) (load)
-The Loader handles loading all external content such as Images, Sounds, Texture Atlases and data files.
+Loads all external asset types (images, audio, json, xml, txt) and adds them to the Cache. Automatically invoked by a States `preload` method.
 
-The loader uses a combination of tag loading (eg. Image elements) and XHR and provides progress and completion callbacks.
+### [Phaser.Math](https://photonstorm.github.io/phaser-ce/Phaser.Math.html) (math)
+A collection of useful mathematical functions.
 
-Parallel loading (see  [enableParallel](https://photonstorm.github.io/phaser-ce/Phaser.Loader.html#enableParallel)) is supported and enabled by default. Load-before behavior of parallel resources is controlled by synchronization points as discussed in  [withSyncPoint](https://photonstorm.github.io/phaser-ce/Phaser.Loader.html#withSyncPoint).
-
-### [PluginManager](https://photonstorm.github.io/phaser-ce/Phaser.PluginManager.html) (plugins)
-The Plugin Manager is responsible for the loading, running and unloading of Phaser Plugins.
+### [Phaser.PluginManager](https://photonstorm.github.io/phaser-ce/Phaser.PluginManager.html) (plugins)
+Installs, updates and destroys Plugins.
 
 ### [Phaser.ScaleManager](https://photonstorm.github.io/phaser-ce/Phaser.ScaleManager.html)
-The ScaleManager object handles the the scaling, resizing, and alignment of the Game size and the game Display canvas.
+Manages the sizing and scaling of your game across devices.
 
-The Game size is the logical size of the game; the Display canvas has size as an HTML element.
+### [Phaser.Sprite](https://photonstorm.github.io/phaser-ce/Phaser.Sprite.html)
+Sprites are the lifeblood of your game, used for nearly everything visual.
 
-### [Phaser.Signal](https://photonstorm.github.io/phaser-ce/Phaser.Signal.html)
-Signals are what Phaser uses to handle events and event dispatching. You can listen for a Signal by binding a callback / function to it. This is done by using either  `Signal.add`  or  `Signal.addOnce`.
+At its most basic a Sprite consists of a set of coordinates and a texture that is rendered to the canvas.
 
 ### [Phaser.Stage](https://photonstorm.github.io/phaser-ce/Phaser.Stage.html) (stage)
 The Stage controls root level display objects upon which everything is displayed . It also handles browser visibility handling and the pausing due to loss of focus.
@@ -62,6 +83,22 @@ This is a base State class which can be extended if you are creating your own ga
 
 ### [Phaser.StateManager](https://photonstorm.github.io/phaser-ce/Phaser.StateManager.html) (state)
 The State Manager is responsible for loading, setting up and switching game states.
+
+### [Phaser.Text](https://photonstorm.github.io/phaser-ce/Phaser.Text.html)
+Displays text using system fonts or Web Fonts, with optional fills, shadows and strokes.
+
+### [Phaser.TileSprite](https://photonstorm.github.io/phaser-ce/Phaser.TileSprite.html)
+A TileSprite is a Sprite that has a repeating texture. The texture can be scrolled and scaled independently of the TileSprite itself
+
+### [Phaser.Time](https://photonstorm.github.io/phaser-ce/Phaser.Time.html) (time)
+This is the core internal game clock. It manages the elapsed time and calculation of elapsed values, used for game object motion and tweens, and also handles the standard Timer pool.
+There are different  _types_  of time in Phaser:
+
+-   **_Game time_**  always runs at the speed of time in real life. Unlike wall-clock time,  _game time stops when Phaser is paused_. Game time is used for  [timer events](https://photonstorm.github.io/phaser-ce/Phaser.Timer.html).
+
+-   **_Physics time_**  represents the amount of time given to physics calculations. Like game time, physics time stops when Phaser is paused. Physics time is used for [tweens](https://photonstorm.github.io/phaser-ce/Phaser.Tween.html).
+    
+-   [**_Wall-clock time_**](https://en.wikipedia.org/wiki/Wall-clock_time)  represents the duration between two events in real life time. This time is independent of Phaser and always progresses, regardless of if Phaser is paused.
 
 ### [Phaser.World](https://photonstorm.github.io/phaser-ce/Phaser.World.html) (world)
 The Game World in which all Game Objects live. A game has only one world. The world is an abstract place in which all game objects live. It is not bound by stage limits and can be any size. You look into the world via cameras. All game objects live within the world at world-based coordinates. By default a world is created the same size as your Stage. You can place elements above it (on the Stage, above the World group), for example UI. But otherwise that's it, World is just a Group (first child of the Stage, game.stage.children[0]) in which everything lives.
