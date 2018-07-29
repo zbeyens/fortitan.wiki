@@ -19,11 +19,3 @@ The most basic iogine project should look like this:
 ### Others (not for this game)
 - difficulty
 
-## Rules
-Folders: 
-- folder names in camelCase (e.g. "entity", not "Entity")
-- folder names in singular (e.g. "entity", not "entities")
-
-Files:
-- one file per class, module
-- file names in PascalCase (e.g. "Player.js")
