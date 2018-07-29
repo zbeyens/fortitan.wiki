@@ -20,6 +20,7 @@ ES6: [Airbnb](https://github.com/airbnb/javascript)
 - Function / scope variable / folder: `camelCase`  
 - Class / file: `PascalCase`
 - Global variable: `UPPERCASE`
+- Folder: singular
 
 
 ## Contributors
