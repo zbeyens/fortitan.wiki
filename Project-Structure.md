@@ -4,12 +4,37 @@ However, the game developer gains much more in terms of flexibility (the game pr
 
 ## Minimal Project Hierarchy
 The most basic iogine project should look like this:
--   **your_game**
-    -   **client**
-        -   Game: generic game application
-        -   Client: interface between the server and the game itself
-    -   **server**
-        -   **entity**: in-game entities
+- client
+	- css
+	- js
+	- animations
+	- config
+	- controller
+	- entity
+		- building
+		- ground
+		- item
+		- player
+		- resource
+	- interface
+		- gui
+		- hud
+		- dom
+	- scene
+- server
+	- Game.js
+	- Server.js
+	- config
+	- database
+	- model
+		- engine
+		- entity
+	- routes
+	- socket
+		- sender: form packets
+		- receiver: handle packets
+- shared
+	- utils
 
 ### TODO
 - ui
