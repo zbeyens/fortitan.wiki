@@ -1,7 +1,4 @@
 
-
-
-
 ## Code guidelines
 ### Base javascript style
 ES6: [Airbnb](https://github.com/airbnb/javascript)
@@ -23,6 +20,42 @@ ES6: [Airbnb](https://github.com/airbnb/javascript)
 - Folder: singular noun
 
 
-## Contributors
+## Git workflow
 
-1. Fork the repository to your personal account and `git clone` it to your local machine.
+- `git clone`
+
+![](https://nvie.com/img/main-branches@2x.png)
+
+Perform work in a feature branch (branched out from  `develop`)
+```
+$ git checkout -b myfeature develop
+Switched to a new branch "myfeature"
+```
+
+![](https://nvie.com/img/fb@2x.png)
+
+_Why:_
+
+> Because this way all work is done in isolation on a dedicated branch rather than the main branch. It allows you to submit multiple pull requests without confusion. You can iterate without polluting the master branch with potentially unstable, unfinished code.
+
+> This way, you can make sure that code in master will almost always build without problems, and can be mostly used directly for releases (this might be overkill for some projects).
+
+```
+git add
+git commit -m "msg"
+git push 
+```
+
+When finished:
+```
+git checkout develop
+git merge --no-ff myfeature
+git branch -d myfeature
+git push
+```
+
+*The `--no-ff` flag causes the merge to always create a new commit object, even if the merge could be performed with a fast-forward. This avoids losing information about the historical existence of a feature branch and groups together all commits that together added the feature.*
+
+![](https://nvie.com/img/merge-without-ff@2x.png)
+
+Make sure your feature branch builds successfully and passes all tests (including code style checks).
