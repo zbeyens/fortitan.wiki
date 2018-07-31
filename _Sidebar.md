@@ -10,6 +10,7 @@
 
 * Design Patterns
   * [Game Loop][gl]
+  * [Factory][fp]
   * [State][dp]
 * [Event Handling][eh]
 * [Modularity][md]
@@ -20,6 +21,7 @@
 [gl]: https://github.com/zbeyens/fortitan/wiki/Game-Loop
 [eh]: https://github.com/zbeyens/fortitan/wiki/Event-Handling
 [md]: https://github.com/zbeyens/fortitan/wiki/Modularity-Design
+[fp]: https://github.com/zbeyens/fortitan/wiki/Factory-Pattern
 
 **Development**
 
