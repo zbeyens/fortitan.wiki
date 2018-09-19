@@ -51,6 +51,7 @@ serverEngine.onReceivedInput(data, socket)
 state.update(game)
 	inputManager.handleGame()
 		clientEngine.sendInput(this)
+			outboundMessages.push(message)
 
 	clientEngine.step(t, dt)
 ```
