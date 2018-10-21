@@ -26,5 +26,7 @@
 **Development**
 
 * [Workflow][wd]
+* [Tutorial][tt]
 
 [wd]: https://github.com/zbeyens/fortitan/wiki/Development-Workflow
+[tt]: https://github.com/zbeyens/fortitan/wiki/Tutorial
