@@ -57,15 +57,15 @@ The most basic iogine project should look like this:
 
 ## game-server
 
-Game-server contains the game logic code, using the file app.js as the entrance point to run all the game logics and functionality, and all the game logic , functionalities , configurations, and so on are placed into this directory.
+Game-server contains the game logic code, using the file app.js as the entrance point to run all the game logic and functionality, and all the game logic, functionalities, configurations, and so on are placed into this directory.
 
-### app
+## client
 
-All the game logic and functionality related code will be placed here, where users can implement different types of servers, by adding Handlers, Remotes, Components etc. to server.
+Client contains the view of the application by connecting to the server, receiving world updates from it and sending inputs to it.
 
 ### config
 
-The config subdirectory inside game-server contains all the configuration informations for the game server. Configuration files includes logs, master, servers and other server-specific configurations. This directory can contain configuration for the database connection information, map information, numerical tables, etc. as well. In other word, you can place any configurations relevant to the game server here.
+
 
 ## shared
 
