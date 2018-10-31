@@ -107,18 +107,19 @@ When a class is client-side, its name can be ended by a 'V' or nothing if not sh
 When a class is common-side, its name is ended by nothing. The correspondent class server-side or client-side can inherit from this class (e.g. `MyGameEngineS` and `MyGameEngineV` inherit from `MyGameEngine`)
 
 The following  shows the side(s) of the main classes:
+
 |  | server | client | shared | notes
-|--|--| -- | -- | -- |
-| MyServerEngine | :heavy_check_mark: | | | 
-| MyPhysicsEngine | :heavy_check_mark: | | | 
-| MyClientEngine | | :heavy_check_mark: | 
-| MyGameEngine | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | extends shared
-| GameWorld | | | :heavy_check_mark:
-| config | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | deep merged to shared
-| EntityFactory | :heavy_check_mark: | :heavy_check_mark:
-| EntityPhysics | :heavy_check_mark:
-| State | :heavy_check_mark: | :heavy_check_mark:
-| Entity | :heavy_check_mark: | :heavy_check_mark: | | add below the entity classes that are different 
+|--|--|--|--|--|
+| MyServerEngine | :heavy_check_mark: | | | | 
+| MyPhysicsEngine | :heavy_check_mark: | | | | 
+| MyClientEngine | | :heavy_check_mark: | | |
+| MyGameEngine | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | extends shared |
+| GameWorld | | | :heavy_check_mark: | |
+| config | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | deep merged to shared |
+| EntityFactory | :heavy_check_mark: | :heavy_check_mark: | | |
+| EntityPhysics | :heavy_check_mark: | | | |
+| State | :heavy_check_mark: | :heavy_check_mark: | | |
+| Entity | :heavy_check_mark: | :heavy_check_mark: | | add below the entity classes that are different |
 
 ### World Update
 The server needs to send a world update message to the client only if the entity state is updated server-side. If it is not updated at all or if it is updated common-side, the update message is useless. 
@@ -134,11 +135,11 @@ There is several kind of entity:
 - Static Asset. It is init by the client `MyGameEngineV`. It is the same entity for all clients and it has no world interaction. Example: `Background`.
 
 
-|  | init state| update state | physics | msg init | msg update
-|--|--|--|--|--|--|--|--|--|--|
+|  | init state | update state | physics | msg init | msg update
+|--|--|--|--|--|--|
 | Body| server | server | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 | Predictable Body | server | shared |  :heavy_check_mark: | :heavy_check_mark: | |
-| Static Body | shared | |:heavy_check_mark: |
+| Static Body | shared | |:heavy_check_mark: | | |
 | Asset | view | view | | | | 
 | Static Asset | view | | | | | 
 
