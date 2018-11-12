@@ -107,7 +107,6 @@ When a class is client-side, its name can be ended by a 'V' or nothing if not sh
 When a class is common-side, its name is ended by nothing. The correspondent class server-side or client-side can inherit from this class (e.g. `MyGameEngineS` and `MyGameEngineV` inherit from `MyGameEngine`)
 
 The following  shows the side(s) of the main classes:
-
 |  | server | client | shared | notes
 |--|--|--|--|--|
 | MyServerEngine | :heavy_check_mark: | | | | 
@@ -124,24 +123,21 @@ The following  shows the side(s) of the main classes:
 ### World Update
 The server needs to send a world update message to the client only if the entity state is updated server-side. If it is not updated at all or if it is updated common-side, the update message is useless. 
 
-### Entity
+### Display Objects
 
-
-There is several kind of entity:
-- Body. It is init and updated by the server `MyGameEngineS`, sent to client (init + update) and displayed by the client. Example: `Player`.
-- Predictable Body. It is init and updated by the server `MyGameEngine`, sent to client (init), updated by the client `MyGameEngine`. As the state is predictable by the client, world updates are not sent. Example: `Bullet` (its trajectory is predictable).
-- Static Body. It is init by the server and the client `MyGameEngine`.  It is the same entity for all clients, it has physics but it is stateless. Example: `Ground`.
-- Asset. It is init and updated by the client `MyGameEngineV`. It is the same entity for all clients and it has no world interaction. Example: `BackgroundAnimation`.
-- Static Asset. It is init by the client `MyGameEngineV`. It is the same entity for all clients and it has no world interaction. Example: `Background`.
+We can split the display objects into several groups:
+- Dynamic Entity. It is init and updated by the server `MyGameEngineS`, sent to client (init + update) and displayed by the client. Example: `Player`.
+- Predictable Entity. It is sent to client (init), updated by the client `MyGameEngine`. As the state is predictable by the client, world updates are not sent. Example: `Bullet` (its trajectory is predictable).
+- Static Entity. It is init by the server and the client `MyGameEngine`.  It is the same entity for all clients, it has physics but it is stateless. Example: `Ground`.
+- Asset. It is init and updated by the client renderer. It is the same entity for all clients and it has no world interaction. Example: `BackgroundAnimation`.
 
 
 |  | init state | update state | physics | msg init | msg update
 |--|--|--|--|--|--|
-| Body| server | server | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| Predictable Body | server | shared |  :heavy_check_mark: | :heavy_check_mark: | |
-| Static Body | shared | |:heavy_check_mark: | | |
-| Asset | view | view | | | | 
-| Static Asset | view | | | | | 
+| Dynamic Entity | server | server | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+| Predictable Entity | server | shared |  :heavy_check_mark: | :heavy_check_mark: | |
+| Static Entity | shared | |:heavy_check_mark: | | |
+| Asset | | | | | | 
 
 ### Add a new type of Entity (shared)
 For a visible entity that has physics, the server creates it, sends it with the world update. Then, the client receives its data and creates its view.
@@ -173,7 +169,7 @@ grounds: {
         },
     },
     props: {
-        category: 0x0011,
+    
     }
 }
 ```
@@ -278,4 +274,20 @@ import GroundV from './GroundV'
 // ...
 if (type === 'grounds')
 	newEntity = new GroundV(entity);
+```
+
+### Add a new Texture
+- In client `config`, every url stored in `cfg.images`, `cfg.atlases`, etc. will be loaded in `PreloaderScene` (with `key = url`).
+- Add the url of the new texture in an array like this:
+```js
+images: {
+        mainMenuBg: [
+            'img/icons/bg-2.png'
+        ],
+        // ...
+}
+```
+- You can use the new texture like this:
+```js
+this.add.sprite(0, 0, cfg.images.mainMenuBg[0]);
 ```
