@@ -5,6 +5,7 @@
 
 [ho]: https://github.com/zbeyens/fortitan/wiki
 [def]: https://github.com/zbeyens/fortitan/wiki/Definitions
+[uml]: https://drive.google.com/file/d/1rok2IkNKoVIZrHwLk_MiUBPmt_M03RMe/view?usp=sharing
 
 **Design**
 
@@ -12,6 +13,7 @@
   * [Game Loop][gl]
   * [Factory][fp]
   * [State][dp]
+* [UML][uml]
 * [Event Handling][eh]
 * [Modularity][md]
 * [Project Structure][ps]
