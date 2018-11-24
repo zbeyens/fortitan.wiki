@@ -14,9 +14,7 @@
   * [Factory][fp]
   * [State][dp]
 * [UML][uml]
-* [Event Handling][eh]
-* [Modularity][md]
-* [Project Structure][ps]
+* [Architecture][ps]
 
 [dp]: https://github.com/zbeyens/fortitan/wiki/State-Pattern
 [ps]: https://github.com/zbeyens/fortitan/wiki/Project-Structure
@@ -27,7 +25,7 @@
 
 **Development**
 
-* [Workflow][wd]
+* [Project Workflow][wd]
 * [Tutorial][tt]
 
 [wd]: https://github.com/zbeyens/fortitan/wiki/Development-Workflow
