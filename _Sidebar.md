@@ -17,7 +17,7 @@
 * [Architecture][arch]
 
 [dp]: https://github.com/zbeyens/fortitan/wiki/State-Pattern
-[ps]: https://github.com/zbeyens/fortitan/wiki/Architecture
+[arch]: https://github.com/zbeyens/fortitan/wiki/Architecture
 [gl]: https://github.com/zbeyens/fortitan/wiki/Game-Loop
 [eh]: https://github.com/zbeyens/fortitan/wiki/Event-Handling
 [md]: https://github.com/zbeyens/fortitan/wiki/Modularity-Design
