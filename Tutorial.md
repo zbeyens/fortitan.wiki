@@ -149,7 +149,7 @@ images: {
 	// ...
 }
 ```
-- Then, you can use the new texture like this:
+- Then, you can use the new texture, e.g. in `GroundV`, `GameAssets`:
 ```js
 this.add.sprite(0, 0, cfg.images.mainMenuBg[0]);
 ```
@@ -179,12 +179,54 @@ The input is received on the server.
 ```js
 export default class PlayerMoveState extends State {
 
-    handleInput(input) {
+	handleInput(input) {
 		//...
 		
         if (input.left) {
             this.state.direction.x = -1;
         }
-    }
+	}
 //...
 ```
+
+## Add a new State
+### game-server
+Using the [State pattern](https://github.com/zbeyens/fortitan/wiki/State-Pattern), there can be several set of states, concurrent finite statestate machines (FSM) in dynamic entities.
+
+- Create the new state as a new class:
+```js
+import State from 'iogine/world/State';
+
+
+export default class PlayerActionIdleState extends State {
+
+	enter() {}
+
+	handleInput(input) {
+		if (input.hit) {
+            this.entity.enterActionHittingState();
+        }
+	}
+
+}
+```
+> Hierarchical State Machines: if there is similiar behavior between 2 states, they should inherit a superstate.
+
+- Create the entering method.
+```js
+// Player.js
+enterActionIdleState() {
+	this.actionState = new PlayerActionIdleState(this);
+}
+```
+
+- For each new FSM, enter in one state at the initialization of the entity.
+```js
+// Player.js
+initState() {
+	// ...
+	this.enterActionIdleState();
+}
+```
+
+
