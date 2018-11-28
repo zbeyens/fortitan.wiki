@@ -13,7 +13,7 @@ For a visible entity that has physics, the server creates it, sends it with the 
 - In shared config, add the type as an object and put any shared constant so the server does not need to send them to the client.
 ```js
 grounds: {
-	props: {
+    props: {
         width: 100,
         height: 100,
     }
@@ -23,7 +23,7 @@ grounds: {
 - In server config, add the type as an object and put any private constant that is needed only by the server.
 ```js
 grounds: {
-	state: {
+    state: {
         position: {
             x: 0,
             y: 0,
@@ -49,7 +49,7 @@ createGround() {
 	const entity = { 
 	    state,
 	    props
-    };
+        };
 
 	const newEntity = this.addEntity(type, entity);
 	return newEntity;
@@ -120,11 +120,11 @@ export default class GroundV extends PhaserView {
         super(id, initState, initProps);
 
         const pos = this.state.position;
-		const body = this.props.body;
-		const key = cfg.images.grounds[0];
-		this.spriteMain = this.game.add.tileSprite(pos.x, pos.y, body.width, body.height, key);
-		this.game.platformGroup.add(this.spriteBody);
-		this.addCenter(this.spriteBody);
+	const body = this.props.body;
+	const key = cfg.images.grounds[0];
+	this.spriteMain = this.game.add.tileSprite(pos.x, pos.y, body.width, body.height, key);
+	this.game.platformGroup.add(this.spriteBody);
+	this.addCenter(this.spriteBody);
     }
 
 }
@@ -135,7 +135,7 @@ export default class GroundV extends PhaserView {
 import GroundV from './GroundV'
 // ...
 if (type === 'grounds')
-	newEntity = new GroundV(id, initState, initProps);
+    newEntity = new GroundV(id, initState, initProps);
 ```
 
 ## Add a new Asset
@@ -204,9 +204,9 @@ export default class PlayerActionIdleState extends State {
 	enter() {}
 
 	handleInput(input) {
-		if (input.hit) {
-            this.entity.enterActionHittingState();
-        }
+	    if (input.hit) {
+                this.entity.enterActionHittingState();
+            }
 	}
 
 }
