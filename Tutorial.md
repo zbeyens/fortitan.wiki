@@ -5,7 +5,7 @@ For a visible entity that has physics, the server creates it, sends it with the 
 ### shared
 - In shared config, add the new type to `entityTypes` array: 
 ```js
-	entityTypes: [
+    entityTypes: [
         'players',
         'grounds',
     ]
