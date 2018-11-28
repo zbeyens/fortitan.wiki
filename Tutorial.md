@@ -75,20 +75,18 @@ export default class Ground extends StaticEntity {
 
 - Create the entity physics class in `world/entity/physics`. Note that position and dimensions are mandatory to create bodies:
 ```js
-import Matter from 'matter-js';
-import BodyFactory from '../../../physics/BodyFactory';
-import EntityPhysics from './EntityPhysics'
-import cfg from '../../../config';
+import EntityPhysics from './EntityPhysics';
+import cfg from '../../config';
 
 
 export default class GroundPhysics extends EntityPhysics {
 
-    constructor(entity, engine) {
-        super(entity, engine);
+    constructor(entity, physicsEngine) {
+        super(entity, physicsEngine);
 
         const propsBody = entity.props.body;
-        this.body = BodyFactory.rectangle(entity, propsBody.width, propsBody.height, propsBody.options);
-        Matter.World.add(this.engine.world, this.body);
+        this.body = this.createRectangleBody(this.state.position, propsBody.width, propsBody.height, cfg.grounds.body.options);
+        this.addToWorld(this.body);
     }
 
 }
@@ -121,9 +119,12 @@ export default class GroundV extends PhaserView {
     constructor(id, initState, initProps) {
         super(id, initState, initProps);
 
-        this.spriteBody = window.game.add.tileSprite(this.state.position.x, this.state.position.y, this.props.body.width, this.props.body.height, 'ground');
-        this.spriteBody.anchor.setTo(0.5);
-        window.game.platformGroup.add(this.spriteBody);
+        const pos = this.state.position;
+		const body = this.props.body;
+		const key = cfg.images.grounds[0];
+		this.spriteMain = this.game.add.tileSprite(pos.x, pos.y, body.width, body.height, key);
+		this.game.platformGroup.add(this.spriteBody);
+		this.addCenter(this.spriteBody);
     }
 
 }
